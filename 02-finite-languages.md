@@ -1,12 +1,8 @@
 # 02 Finite languages
 
-*Metalanguage remark.* Depends on: 01-preliminaries.md.
-
-*Metalanguage remark.* The metatheory is classical; "finite" means card(L) ∈ ℕ.
-
 ## Decidability
 
-**P2.1 (Source statement I).** Every finite language over Σ is decidable; every finite subset of ℕ is decidable. *Proof.* Let L = {w₁, …, wₖ} with k ∈ ℕ. Then w ∈ L iff w = w₁ or … or w = wₖ, the empty disjunction (k = 0) being false; equality of codes is decidable; hence the characteristic function of L is computable. The same argument applies to finite subsets of ℕ. ∎
+**P2.1 (Decidability of finite languages).** Every finite language over Σ is decidable; every finite subset of ℕ is decidable. *Proof.* Let L = {w₁, …, wₖ} with k ∈ ℕ. Then w ∈ L iff w = w₁ or … or w = wₖ, the empty disjunction (k = 0) being false; equality of codes is decidable; hence the characteristic function of L is computable. The same argument applies to finite subsets of ℕ. ∎ *Metalanguage remark on P2.1.* P2.1 formalizes source statement I (README.md): "All finite languages are decidable."
 
 **C2.2 (Finite variants).** If L′ ⊆ Σ∗ is decidable and Δ := (L ∖ L′) ∪ (L′ ∖ L) is finite, then L is decidable. If S ⊆ Σ∗ is decidable and L is cofinite in S, then L is decidable; in particular every cofinite subset of Σ∗ is decidable. *Proof.* w ∈ L iff either w ∈ L′ and w ∉ Δ, or w ∉ L′ and w ∈ Δ; Δ is decidable by P2.1. For L cofinite in S take L′ := S, so Δ = S ∖ L. Σ∗ is decidable by D1.3. ∎
 
@@ -18,7 +14,7 @@
 
 ## Automata and closure
 
-**D2.5 (Automata).** For L, L′ ⊆ Σ∗: LL′ := {uw : u ∈ L, w ∈ L′}; L∗ is the set of concatenations w₁ ⋯ wₙ with n ∈ ℕ and w₁, …, wₙ ∈ L (n = 0 giving ε); for a ∈ Σ, aⁿ is the string of n letters a. Let Σ be finite. A deterministic finite automaton is 𝒜 = (Q, q₀, δ, F) with Q finite, q₀ ∈ Q, δ : Q × Σ → Q and F ⊆ Q; δ is extended to Q × Σ∗ by δ(q, ε) := q and δ(q, wa) := δ(δ(q, w), a); Acc(𝒜) := {w ∈ Σ∗ : δ(q₀, w) ∈ F}. FIN, REG and DEC are the classes of the finite languages, of the languages Acc(𝒜), and of the decidable languages over Σ. *Metalanguage remark.* Source: [HU79].
+**D2.5 (Automata).** For L, L′ ⊆ Σ∗: LL′ := {uw : u ∈ L, w ∈ L′}; L∗ is the set of concatenations w₁ ⋯ wₙ with n ∈ ℕ and w₁, …, wₙ ∈ L (n = 0 giving ε); for a ∈ Σ, aⁿ is the string of n letters a. Let Σ be finite. A deterministic finite automaton is 𝒜 = (Q, q₀, δ, F) with Q finite, q₀ ∈ Q, δ : Q × Σ → Q and F ⊆ Q; δ is extended to Q × Σ∗ by δ(q, ε) := q and δ(q, wa) := δ(δ(q, w), a); Acc(𝒜) := {w ∈ Σ∗ : δ(q₀, w) ∈ F}. FIN, REG and DEC are the classes of the finite languages, of the languages Acc(𝒜), and of the decidable languages over Σ. *Metalanguage remark on D2.5.* Source: [HU79].
 
 **P2.6 (Finite languages and automata).** Let Σ be finite and a ∈ Σ. (1) If L ⊆ Σ∗ is finite and m is the maximal length of a member of L (m := 0 if L = ∅), then L = Acc(𝒜) for an automaton 𝒜 with a state d ∉ F such that δ(d, b) = d for all b ∈ Σ, every cycle of the transition graph is a loop at d, and δ(q₀, u) = d for every u with lh(u) = m + 1; hence membership of w in L is determined by the first min(lh(w), m + 1) letters of w. (2) FIN ⊊ REG ⊊ DEC, witnessed by Σ∗ ∈ REG ∖ FIN and Sq := {a^(n²) : n ∈ ℕ} ∈ DEC ∖ REG.
 
