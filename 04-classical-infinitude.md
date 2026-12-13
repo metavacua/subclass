@@ -30,7 +30,7 @@
 
 *Proof.* By D1.11, Fg(X) is the set of upper bounds of finite meets of members of X. (1), (6): A is finite and closed under −, ∨. (2) x ≤ x. (3) Fg(X) is a filter (a ≥ m and b ≥ m′ give a ∧ b ≥ m ∧ m′), and an element above a finite meet of members of a filter F lies in F. (4) Each a ∈ Fg(X) lies above the meet of a finite Y ⊆ X. (5) z := 0. (7) If m ≤ −x ∨ y for a finite meet m of members of X, then x ∧ m ≤ x ∧ (−x ∨ y) = x ∧ y ≤ y. (8) Members of Fg(X ∪ {x}) lie above some x ∧ m with m a finite meet of members of X (m = 1 for the empty meet); if x ∧ m ≤ y then m ≤ −x ∨ m = −x ∨ (x ∧ m) ≤ −x ∨ y, so c(x, y) ∈ Fg(X). (9) x ∧ −x = 0. (10) ⊇ holds since Fg is monotone; if y ≥ x ∧ m₁ and y ≥ −x ∧ m₂ with finite meets m₁, m₂ of members of X, then y ≥ (x ∧ m) ∨ (−x ∧ m) = m for m := m₁ ∧ m₂. A is decidable by P2.1, Fg is extensive by (2), monotone by D1.11 and idempotent by (3); every theory is a subset of the finite set A. ∎
 
-*Metalanguage remark.* (1) to (5) are the axioms of [Tar30a] for the consequence operation; (6) to (10) render the conditions of [Tar30b] on negation n and implication c, whose exact formulation in [Tar30b] is not verified.
+*Metalanguage remark.* (1) to (10) follow the axioms of [Tar30a], [Tar30b] for the consequence operation and for negation n and implication c; their distribution over the two papers and their exact formulation there, in particular whether (9) and (10) are relativized to X, are not verified.
 
 ## Non-classical consequence systems
 

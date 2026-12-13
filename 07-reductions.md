@@ -48,7 +48,7 @@
 
 **P7.14 (Finite subbases).** T = (σ, Θ) is a-finite iff every Y ⊆ Sent(σ) with Cn(Y) = Θ has a finite Y₀ ⊆ Y with Cn(Y₀) = Θ. *Proof.* (⇒) Let Θ = Cn(Z), Z finite, and Cn(Y) = Θ. By finitariness (P1.13(2)) each z ∈ Z lies in Cn(Y(z)) for a finite Y(z) ⊆ Y; Y₀ := ⋃{Y(z) : z ∈ Z} satisfies Θ = Cn(Z) ⊆ Cn(Y₀) ⊆ Cn(Y) = Θ. (⇐) Y := Θ. ∎
 
-**T7.15 (Non-finite axiomatizability).** PA is essentially a-infinite. *Metalanguage remark.* Source: [Mos52]; PA not a-finite also [RN52]; the analogue for Zermelo–Fraenkel set theory, if consistent: [Mon61].
+**T7.15 (Non-finite axiomatizability).** PA is essentially a-infinite. *Metalanguage remark.* Source: [Mos52] (PA proves the consistency of each of its finitely axiomatized subtheories; the extension to all consistent extensions over σₐ, which yields the statement, is attributed to [Mos52] without confirmation); PA not a-finite: [RN52]; the analogue for Zermelo–Fraenkel set theory, if consistent: [Mon61].
 
 **P7.16 (Essential undecidability of PA).** Q is a-finite and essentially undecidable; PA is essentially undecidable. *Proof.* AQ is finite; T6.6(2). PA is consistent (T6.6(1)) and every consistent extension of PA over σₐ is a consistent extension of Q, hence undecidable. ∎
 
