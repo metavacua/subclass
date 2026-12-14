@@ -48,7 +48,7 @@
 
 **D4.13 (Relative finiteness).** X ⊆ Sent(σ) is finite relative to (k, d, t) ∈ ℕ × ℕ × ℕ iff X ∩ Sent(σ; k, d, t) is finite; X is relatively finite iff X is finite relative to every (k, d, t) ∈ ℕ × ℕ × ℕ. A theory (σ, Θ) in standard formalization is relatively finite iff Θ is. *Metalanguage remark on D4.13.* "Relatively finite" formalizes "relative finiteness" in source statement IV: finiteness relative to bounds on the variables, the depth of formulas and the depth of terms.
 
-**C4.14 (Signatures and relative finiteness).** For every signature σ the following are equivalent: (1) σ is finite; (2) Sent(σ) is relatively finite; (3) every theory in standard formalization over σ is relatively finite; (4) some theory in standard formalization over σ is relatively finite. No theory over σ is finite, whether or not (1) to (4) hold. *Proof.* (1) ⇒ (2): L4.11(2). (2) ⇒ (3): Θ ∩ Sent(σ; k, d, t) ⊆ Sent(σ; k, d, t). (3) ⇒ (4): Inc(σ) is a theory (C4.8). (4) ⇒ (1): if σ is infinite, then Λ(σ) ∩ Sent(σ; 1, 2, 1) is infinite (M4.12) and is included in Θ for every theory (σ, Θ) (M4.10), so no theory over σ is finite relative to (1, 2, 1). The last claim is M4.10. ∎ *Metalanguage remark on C4.14.* C4.14 formalizes source statement IV (README.md): "formal signatures being finite or infinite is related to the relative finiteness of theories in standard formalization".
+**C4.14 (Signatures and relative finiteness).** For every signature σ the following are equivalent: (1) σ is finite; (2) Sent(σ) is relatively finite; (3) every theory in standard formalization over σ is relatively finite; (4) some theory in standard formalization over σ is relatively finite. No theory over σ is finite, whether or not (1) to (4) hold. *Proof.* (1) ⇒ (2): L4.11(2). (2) ⇒ (3): Θ ∩ Sent(σ; k, d, t) ⊆ Sent(σ; k, d, t). (3) ⇒ (4): Inc(σ) is a theory (C4.8). (4) ⇒ (1): if σ is infinite, then Λ(σ) ∩ Sent(σ; 1, 2, 1) is infinite (M4.12) and is included in Θ for every theory (σ, Θ) (M4.10), so no theory over σ is finite relative to (1, 2, 1). The last claim is M4.10. ∎ *Metalanguage remark on C4.14.* C4.14 formalizes source statement IV (README.md): "formal signatures being finite or infinite is related to the relative finiteness of theories in standard formalization". For the theories of [TMR53], (1) holds (remark on D3.1).
 
 ## Finite axiomatizability
 
@@ -60,7 +60,7 @@
 
 **D4.18 (Essential non-finite-axiomatizability).** A classical theory T = (σ, Θ) is essentially not finitely axiomatizable iff T is consistent and no consistent extension of T over σ is finitely axiomatizable.
 
-**M4.19 (Peano arithmetic).** PA is essentially not finitely axiomatizable. *Metalanguage remark on M4.19.* Source: [Mos52]. Related: non-finite-axiomatizability of PA, [RN52]; of Zermelo–Fraenkel set theory, [Mon61].
+**M4.19 (Peano arithmetic).** PA is essentially not finitely axiomatizable. *Metalanguage remark on M4.19.* Source: [Mon61], as reported in the review Zbl 0116.00703. Related, in other formalizations of arithmetic: non-finite-axiomatizability, [RN52], Theorem 29, and [Mos52], Theorem XIX; provability of the consistency of every finitely axiomatizable subsystem, [Mos52], Theorem XVIII.
 
 **M4.20 (Essential undecidability of Q and PA).** Q is finitely axiomatizable and essentially undecidable; PA is essentially undecidable. *Proof.* AQ is finite; M4.17. PA is consistent, 𝔑 being a model of it (T3.15, D3.6, M4.6), and every consistent extension of PA over σₐ is a consistent extension of Q, hence undecidable (M4.17). ∎
 

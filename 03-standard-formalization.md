@@ -22,7 +22,7 @@
 
 **D3.8 (Properties of theories).** Let T = (σ, Θ). T is inconsistent iff Θ = Sent(σ), consistent otherwise. T is complete iff φ ∈ T or ¬φ ∈ T for every φ ∈ Sent(σ). An extension of T over σ is a theory (σ, Θ′) with Θ ⊆ Θ′. T is axiomatizable (finitely axiomatizable) iff Θ = Cn(X) for a decidable (finite) X ⊆ Sent(σ). T is decidable iff Θ is a decidable language over Σ(σ); T is finite iff Θ is finite. T is essentially undecidable iff T is consistent and every consistent extension of T over σ is undecidable.
 
-*Metalanguage remark on D3.1, D3.6, D3.7 and D3.8.* Source of the notions: [TMR53]. Conventions of these notes: σ is decidable with computable ranks; derivability is that of the calculus H; extensions are over the same σ.
+*Metalanguage remark on D3.1, D3.6, D3.7 and D3.8.* Source of the notions: [TMR53], where, by the review Zbl 0053.00401, a theory has finitely many non-logical constants. Conventions of these notes: σ is any decidable set with computable ranks; derivability is that of the calculus H; extensions are over the same σ.
 
 **D3.9 (Lindenbaum algebras).** Let T = (σ, Θ) be a theory in standard formalization and n ∈ ℕ. For φ, ψ ∈ Fm(σ; n): φ ≡ ψ (mod T) iff ∀v₀ … ∀vₙ₋₁(φ ↔ ψ) ∈ T (for n = 0: (φ ↔ ψ) ∈ T). B(n, T) := Fm(σ; n)/≡ with [φ] ∧ [ψ] := [(φ ∧ ψ)], [φ] ∨ [ψ] := [(φ ∨ ψ)], −[φ] := [¬φ], 0 := [⊥], 1 := [⊤]; B(0, T) is the sentence algebra. For φ, ψ ∈ Fm(σ): φ ≡ ψ (mod T) iff φ ≡ ψ (mod T) in Fm(σ; n) for some n with φ, ψ ∈ Fm(σ; n); B(ω, T) := Fm(σ)/≡ with the same operations. φ ≡ ψ without a modulus abbreviates φ ≡ ψ (mod (σ, Λ(σ))).
 
