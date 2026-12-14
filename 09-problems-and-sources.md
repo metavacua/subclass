@@ -12,7 +12,7 @@
 
 ## Sources
 
-*Metalanguage remark on the source list.* Read in full: [Ehr61], [Mos52], [RN52]; in part: [Agda]. Cited from the reviews named in the remarks: [Mon61], [TMR53]. Of the other sources only records, abstracts and reviews were seen; what is cited from them is unchecked against their texts. No record found gives the title and pages of [How80].
+*Metalanguage remark on the source list.* Compared with the texts: what is cited from [Agda], [Ehr61], [Mos52], [RN52], and the quotation from [TMR53] (remark on D3.1). For the rest of [TMR53] and the other sources only records, abstracts and reviews were seen; citations from them are unchecked. No record gives title or pages of [How80].
 
 - [Acz77] Aczel. An introduction to inductive definitions. In: Barwise (ed.), Handbook of Mathematical Logic, North-Holland, 1977, pp. 739-782.
 - [Agda] The Agda Team. Agda 2.6.3 documentation. agda.readthedocs.io/en/v2.6.3/, 2023.
