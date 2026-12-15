@@ -2,16 +2,21 @@
 
 > Metalanguage remark. Each `theorem t : A := p` below is a theorem of
 > Lean 4.37.0-rc2 (logic and language) in the theory of Mathlib at
-> commit `d13cbaa` with the imports below; its proof is the term `p`.
-> Imported from `04-standard-formalization`: `L.Cn`, classical
-> consequence on the sentences of the signature `L`. A finite
-> first-order logic is non-classical in this sense: some classical
-> theorem is not among its sentences.
+> commit `d13cbaa0e93b` with the imports below; its proof is the term `p`.
+> Imported from `05-standard-formalization`: `L.Cn`, classical
+> consequence on the sentences of the signature `L`; from
+> `04-sequents`: `Rule`, `Pf`, `ruleLogic`. Two kinds of finite
+> first-order logic occur: a logic on finitely many sentences of `L`
+> (`FinFOL`), and a logic on all sentences of `L` with finitely many
+> rule instances (`ruleLogic R`). Each is non-classical: the first
+> lacks a classical theorem among its sentences, the second differs
+> from `L.Cn`.
 
 ## Definition and two families
 
 ```lean
-import «04-standard-formalization»
+import «04-sequents»
+import «05-standard-formalization»
 
 open Set FirstOrder
 
@@ -74,18 +79,36 @@ theorem exists_theory (U : Set L.Sentence) (hU : U.Finite) :
     exact ⟨fun ⟨x, hx, e⟩ => e ▸ hx,
       fun h => ⟨⟨φ, mem_insert_of_mem χ h⟩, h, rfl⟩⟩
 
-/-- Some finite first-order logic has a contradictory theory that is
-not inconsistent. -/
-theorem exists_contradictory_not_inconsistent (θ : L.Sentence) :
-    ∃ (K : FinFOL L) (T : Set K.sent), K.C.IsClosed T ∧
-      Contradictory (fun φ ψ => ψ.1 = φ.1.not) T ∧ ¬ Inconsistent T := by
-  obtain ⟨K, T, hT, hn, e⟩ := exists_theory {θ, θ.not} (toFinite _)
-  have h : ∀ φ ∈ ({θ, θ.not} : Set L.Sentence), ∃ x ∈ T, x.1 = φ :=
-    fun φ hφ => (e ▸ hφ : φ ∈ Subtype.val '' T)
-  obtain ⟨x, hx, ex⟩ := h θ (by simp)
-  obtain ⟨y, hy, ey⟩ := h θ.not (by simp)
-  exact ⟨K, T, hT, ⟨x, y, by simp [ex, ey], hx, hy⟩, hn⟩
-
 end FinFOL
+```
+
+## Finite first-order logics by rules
+
+```lean
+/-- Finite Curry–Howard correspondence: every finite first-order logic
+has a finite list of rule instances on its sentences whose types of
+proofs are inhabited exactly at its derivable sequents. -/
+theorem FinFOL.exists_pf_iff (K : FinFOL L) :
+    ∃ R : List (Rule K.sent), ∀ Γ φ,
+      Nonempty (Pf R Γ φ) ↔ Γ ∈ K.C.sequents φ :=
+  have := K.finite.to_subtype
+  _root_.exists_pf_iff K.C
+
+/-- No finite list of rule instances presents classical consequence. -/
+theorem ruleLogic_ne_Cn (R : List (Rule L.Sentence)) : ruleLogic R ≠ L.Cn :=
+  ne_Cn_of_finite ((ruleLogic R).isClosed_closure ∅)
+    (finite_ruleLogic R finite_empty)
+
+/-- In a logic with finitely many rule instances on the sentences of
+`L`, a sentence and its negation generate a theory that is
+contradictory and not inconsistent. -/
+theorem contradictory_not_inconsistent (R : List (Rule L.Sentence))
+    (θ : L.Sentence) :
+    Contradictory (fun φ ψ => ψ = φ.not) (ruleLogic R {θ, θ.not}) ∧
+      ¬ Inconsistent (ruleLogic R {θ, θ.not}) :=
+  ⟨⟨θ, θ.not, rfl, (ruleLogic R).le_closure _ (mem_insert _ _),
+      (ruleLogic R).le_closure _ (mem_insert_of_mem _ rfl)⟩,
+    not_inconsistent_of_finAx R ⟨_, toFinite _, rfl⟩⟩
+
 end FirstOrder.Language
 ```

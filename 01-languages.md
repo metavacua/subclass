@@ -2,7 +2,7 @@
 
 > Metalanguage remark. Each `theorem t : A := p` below is a theorem of
 > Lean 4.37.0-rc2 (logic and language) in the theory of Mathlib at
-> commit `d13cbaa` with the imports below; its proof is the term `p`.
+> commit `d13cbaa0e93b` with the imports below; its proof is the term `p`.
 > Imported: `Language α`, the sets of words over `α`;
 > `RegularExpression`; `Language.IsRegular`, acceptance by an automaton
 > with finitely many states; `ComputablePred`, decidability by a
@@ -150,7 +150,7 @@ theorem IsStarFree.isRegular (h : L.IsStarFree) : L.IsRegular := by
 end Language
 ```
 
-## Finite languages are decidable
+## Decidable languages
 
 ```lean
 theorem Set.Finite.primrecPred {β : Type*} [Primcodable β] {s : Set β}
@@ -166,4 +166,17 @@ theorem Set.Finite.primrecPred {β : Type*} [Primcodable β] {s : Set β}
 theorem Language.computablePred_of_finite {α : Type*} [Primcodable α]
     {L : Language α} (h : Set.Finite L) : ComputablePred (· ∈ L) :=
   h.primrecPred.computablePred
+
+/-- Over a finite coded alphabet, regular languages are decidable. -/
+theorem Language.IsRegular.computablePred {α : Type*} [Primcodable α]
+    [Finite α] {L : Language α} (h : L.IsRegular) :
+    ComputablePred (· ∈ L) := by
+  obtain ⟨σ, _, M, rfl⟩ := h
+  rw [← DFA.accepts_reindex M (Fintype.equivFin σ)]
+  generalize DFA.reindex (Fintype.equivFin σ) M = N
+  have h : Primrec N.eval :=
+    Primrec.list_foldl Primrec.id (Primrec.const N.start)
+      ((Primrec.dom_finite fun p : Fin _ × α => N.step p.1 p.2).comp
+        Primrec.snd).to₂
+  exact ((toFinite N.accept).primrecPred.comp h).computablePred
 ```

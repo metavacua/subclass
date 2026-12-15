@@ -2,7 +2,7 @@
 
 > Metalanguage remark. Each `theorem t : A := p` below is a theorem of
 > Lean 4.37.0-rc2 (logic and language) in the theory of Mathlib at
-> commit `d13cbaa` with the imports below; its proof is the term `p`.
+> commit `d13cbaa0e93b` with the imports below; its proof is the term `p`.
 > Imported: `p ≤₀ q`, many-one reducibility, a computable `f` with
 > `p a ↔ q (f a)`; `Nat.Partrec.Code`, the programs, with `c.eval 0` the
 > run of `c` on the input 0; `ComputablePred.halting_problem`, the

@@ -2,7 +2,7 @@
 
 > Metalanguage remark. Each `theorem t : A := p` below is a theorem of
 > Lean 4.37.0-rc2 (logic and language) in the theory of Mathlib at
-> commit `d13cbaa` with the imports below; its proof is the term `p`.
+> commit `d13cbaa0e93b` with the imports below; its proof is the term `p`.
 > Imported: `ClosureOperator (Set S)`, a logic on the sentences `S`,
 > that is a monotone, extensive and idempotent consequence operator;
 > `C.IsClosed T`, `T` is a theory of `C`; `Computability.Encoding`, an
@@ -92,6 +92,13 @@ theorem isClosed_restrict_iff (F : Set S) (U : Set F) :
   ⟨fun h => ⟨_, C.isClosed_closure _, h.closure_eq⟩,
     fun ⟨_, hT, h⟩ => h ▸ isClosed_iff_closure_le.2 (preimage_mono
       (C.closure_min (image_preimage_subset _ _) hT))⟩
+
+/-- A restriction of an explosive logic is explosive. -/
+theorem explosive_restrict (F : Set S) {N : S → S → Prop}
+    (h : C.Explosive N) : (C.restrict F).Explosive fun φ ψ => N φ ψ := by
+  intro X φ ψ hN hφ hψ
+  show Subtype.val ⁻¹' C (Subtype.val '' X) = univ
+  rw [h _ φ ψ hN hφ hψ, preimage_univ]
 
 end ClosureOperator
 ```

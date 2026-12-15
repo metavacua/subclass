@@ -2,7 +2,7 @@
 
 > Metalanguage remark. Each `theorem t : A := p` below is a theorem of
 > Lean 4.37.0-rc2 (logic and language) in the theory of Mathlib at
-> commit `d13cbaa` with the imports below; its proof is the term `p`.
+> commit `d13cbaa0e93b` with the imports below; its proof is the term `p`.
 > Imported: `DFA S σ`, an automaton with letters `S` and states `σ`;
 > `M.eval w`, the state reached on the word `w`; `M.accepts`, its
 > language. A word `w` of sentences is read as the antecedent of a
@@ -115,6 +115,11 @@ language. -/
 theorem isStarFree_sequents [Finite S] (φ : S) :
     (C.sequents φ).IsStarFree :=
   Language.IsStarFree.of_content fun X => φ ∈ C X
+
+/-- Derivability in a finite logic with coded sentences is decidable. -/
+theorem computablePred_sequents [Primcodable S] [Finite S] (φ : S) :
+    ComputablePred (· ∈ C.sequents φ) :=
+  (C.isRegular_sequents φ).computablePred
 ```
 
 ## States and theories

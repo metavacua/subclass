@@ -2,13 +2,15 @@
 
 > Metalanguage remark. Each `theorem t : A := p` below is a theorem of
 > Lean 4.37.0-rc2 (logic and language) in the theory of Mathlib at
-> commit `d13cbaa` with the imports below; its proof is the term `p`.
-> Imported from `03-automata`: `C.sequents φ`, the antecedents of the
-> derivable sequents `Γ ⊢ φ` of a logic `C`. The correspondence: a
-> sequent `Γ ⊢ φ` is the type `Pf R Γ φ`, a proof is a term of that
-> type, the reflexive axiom is `hyp`, a rule is `app`, cut is `bind`. A
-> finite sequent calculus is the case where `S` is its type of sequents
-> and `R` lists its rule instances.
+> commit `d13cbaa0e93b` with the imports below; its proof is the term `p`.
+> Imported from `02-logics`: `Inconsistent`, `C.FinAx`; from
+> `03-automata`: `C.sequents φ`, the antecedents of the derivable
+> sequents `Γ ⊢ φ` of a logic `C`. The correspondence: a sequent
+> `Γ ⊢ φ` is the type `Pf R Γ φ`, a proof is a term of that type, the
+> reflexive axiom is `hyp`, a rule is `app`, cut is `bind`. A finite
+> sequent calculus is the case where `S` is its type of sequents and
+> `R` lists its rule instances. A logic is finitely presented when it
+> is `ruleLogic R`.
 
 ## Proof terms
 
@@ -127,4 +129,54 @@ theorem search_iff [DecidableEq S] (R : List (Rule S)) (Γ : List S)
         rcases Pf.split r (ps ψ hψ) with h | h
         · exact h
         · exact h ψ hψ
+
+instance [DecidableEq S] (R : List (Rule S)) (Γ : List S) (φ : S) :
+    Decidable (Nonempty (Pf R Γ φ)) :=
+  decidable_of_iff _ (search_iff R Γ φ)
+```
+
+## Finitely presented logics
+
+```lean
+/-- A logic with finitely many rule instances generates a finite theory
+from every finite set of sentences. -/
+theorem finite_ruleLogic (R : List (Rule S)) {X : Set S} (hX : X.Finite) :
+    (ruleLogic R X).Finite :=
+  (hX.union (R.map Rule.concl).finite_toSet).subset <|
+    (ruleLogic R).closure_min subset_union_left
+      fun _ hr _ => Or.inr (List.mem_map_of_mem hr)
+
+/-- In a logic with finitely many rule instances on infinitely many
+sentences, no finitely axiomatizable theory is inconsistent. -/
+theorem not_inconsistent_of_finAx [Infinite S] (R : List (Rule S))
+    {T : Set S} (h : (ruleLogic R).FinAx T) : ¬ Inconsistent T := by
+  obtain ⟨X, hX, rfl⟩ := h
+  exact fun e => infinite_univ (e ▸ finite_ruleLogic R hX)
+
+/-- Every finite logic is the logic of a finite list of rule
+instances. -/
+theorem exists_ruleLogic_eq [Finite S] (C : ClosureOperator (Set S)) :
+    ∃ R : List (Rule S), ruleLogic R = C := by
+  classical
+  have := Fintype.ofFinite S
+  refine ⟨(Finset.univ.filter fun p : Finset S × S =>
+    p.2 ∈ C (p.1 : Set S)).toList.map fun p => ⟨p.1.toList, p.2⟩,
+    ClosureOperator.ext _ _ fun X => subset_antisymm ?_ fun φ hφ => ?_⟩
+  · refine (ruleLogic _).closure_min (C.le_closure X) fun r hr hp => ?_
+    obtain ⟨⟨Y, φ⟩, hY, rfl⟩ := List.mem_map.1 hr
+    exact C.closure_min (fun ψ hψ => hp ψ (Finset.mem_toList.2 hψ))
+      (C.isClosed_closure X) (Finset.mem_filter.1 (Finset.mem_toList.1 hY)).2
+  · refine (ruleLogic _).isClosed_closure X ⟨X.toFinset.toList, φ⟩
+      (List.mem_map.2 ⟨(X.toFinset, φ), ?_, rfl⟩) fun ψ hψ => ?_
+    · exact Finset.mem_toList.2 (Finset.mem_filter.2
+        ⟨Finset.mem_univ _, by simpa using hφ⟩)
+    · exact (ruleLogic _).le_closure X (by simpa using hψ)
+
+/-- Finite Curry–Howard correspondence: every finite logic has a finite
+list of rule instances whose types of proofs are inhabited exactly at
+its derivable sequents. -/
+theorem exists_pf_iff [Finite S] (C : ClosureOperator (Set S)) :
+    ∃ R : List (Rule S), ∀ Γ φ, Nonempty (Pf R Γ φ) ↔ Γ ∈ C.sequents φ := by
+  obtain ⟨R, rfl⟩ := exists_ruleLogic_eq C
+  exact ⟨R, nonempty_pf_iff R⟩
 ```

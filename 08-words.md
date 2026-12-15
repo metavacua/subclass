@@ -2,7 +2,7 @@
 
 > Metalanguage remark. Each `theorem t : A := p` below is a theorem of
 > Lean 4.37.0-rc2 (logic and language) in the theory of Mathlib at
-> commit `d13cbaa` with the imports below; its proof is the term `p`.
+> commit `d13cbaa0e93b` with the imports below; its proof is the term `p`.
 > Imported: `Sentence.Realize`, truth of a sentence in a structure; from
 > `01-languages`, `Language.IsStarFree`. `StarFreeCorrespondence α`
 > below is a definition of type `Prop`, not a theorem: these notes do
@@ -47,6 +47,11 @@ def wordModelsOf (T : (wordSig α).Theory) : _root_.Language α :=
 ## Finite theories and single sentences
 
 ```lean
+theorem wordModels_not (φ : (wordSig α).Sentence) :
+    wordModels φ.not = (wordModels φ)ᶜ := by
+  ext w
+  exact @Sentence.realize_not _ (Fin w.length) (wordStr w) φ
+
 theorem wordModels_inf (φ ψ : (wordSig α).Sentence) :
     wordModels (φ ⊓ ψ) = wordModels φ ⊓ wordModels ψ := by
   ext w

@@ -2,7 +2,7 @@
 
 > Metalanguage remark. Each `theorem t : A := p` below is a theorem of
 > Lean 4.37.0-rc2 (logic and language) in the theory of Mathlib at
-> commit `d13cbaa` with the imports below; its proof is the term `p`.
+> commit `d13cbaa0e93b` with the imports below; its proof is the term `p`.
 > "Theory in standard formalization" is the term of Tarski, Mostowski
 > and Robinson, *Undecidable Theories*. It is taken here as a theory of
 > classical first-order predicate logic with equality: a set `T` of
@@ -70,6 +70,12 @@ theorem infinite_image_encode {Γ : Type*}
     (e : Computability.Encoding L.Sentence Γ) (hT : L.Cn.IsClosed T) :
     (e.encode '' T).Infinite :=
   fun h => infinite_of_isClosed hT ((finite_image_encode e).1 h)
+
+/-- A logic on the sentences of `L` that has a finite theory is not
+classical consequence. -/
+theorem ne_Cn_of_finite {C : ClosureOperator (Set L.Sentence)}
+    (hT : C.IsClosed T) (h : T.Finite) : C ≠ L.Cn :=
+  fun e => infinite_of_isClosed (e ▸ hT) h
 ```
 
 ## Contradictory and inconsistent theories coincide
