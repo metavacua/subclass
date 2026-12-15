@@ -1,77 +1,80 @@
 # Finite theories in non-classical finite first-order logics
 
-> Metalanguage remark. This file is metalanguage throughout. It states the
-> objective of the ten files and how each file serves it.
+> Metalanguage remark. This file is metalanguage throughout. It states
+> the objective of the notes and how the ten files serve it. Files 01
+> to 08 hold the theorems, as terms of Lean 4.37.0-rc2 over Mathlib at
+> commit `d13cbaa0e93b11069dfc3646e04aa9e004ab2e54`; they use no axiom
+> beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Objective
 
-To formalize finite theories, the theories with finitely many sentences,
-as theories of non-classical finite first-order logics, and to prove the
-following by terms that a proof checker accepts. In item 1 a language is a
-set of words; elsewhere the language of a logic is the type of its
-sentences.
+To formalize finite theories, the finite first-order logics that they
+require, and their correspondence with finite languages, star-free
+languages and automata. Each item names its files and declarations;
+file 09 lists what is stated without proof and what is not formalized.
+Decidable means `ComputablePred`, for an alphabet or a type of
+sentences with a `Primcodable` coding.
 
-1. All finite languages are decidable: every finite set of words over a
-   finite alphabet, and every finite set of elements of a type with
-   decidable equality.
+1. All finite languages are decidable.
+   01: `Language.computablePred_of_finite`.
 2. All inconsistent theories are decidable.
-3. No theory in standard formalization is finite, whatever its signature:
-   the language is infinite, and the theory contains infinitely many
-   theorems of classical first-order predicate logic with equality. Every
-   finite set of first-order sentences is the set of sentences of a
-   finite first-order logic, and the sentences of such a logic form a
-   finite theory of it. No finite first-order logic has every classical
-   theorem, and two with the same sentences can differ in their theorems.
-4. The conjecture: every inconsistent theory has a conservative reduction
-   to a finite theory, so it is at most inessentially infinite. In
-   standard formalization it is not finite, hence inessentially infinite.
-5. In standard formalization a theory is inconsistent iff it is
-   contradictory. In finite first-order logics a contradictory theory need
-   not be inconsistent.
-6. Every finite theory is finitely axiomatizable. No finitely
-   axiomatizable theory in standard formalization is finite.
-7. Finite Curry–Howard correspondence: sentences are types and proofs are
-   terms, composed by substitution and evaluated in models; provability
-   from finitely many hypotheses by finitely many rule instances is
-   decidable.
+   02: `isClosed_of_inconsistent`, `computablePred_of_inconsistent`.
+3. No theory in standard formalization is finite, or corresponds to a
+   finite language. Every finite set of first-order sentences is a
+   theory of a finite first-order logic. No such logic has every
+   classical theorem, and two on the same sentences can differ in
+   their theorems.
+   04: `infinite_of_isClosed`, `infinite_image_encode`.
+   05: `exists_theory`, `exists_valid_notMem`, `exists_theorems_ne`.
+4. Conjecture: every inconsistent theory is at most inessentially
+   infinite, that is, reducible to a finite theory. It holds; the same
+   statement for contradictory theories fails; a set of sentences is
+   so reducible exactly when it is decidable.
+   06: `inessInf_of_inconsistent`, `exists_contradictory_not_inessInf`,
+   `inessInf_iff`.
+5. Contradictory and inconsistent theories coincide in standard
+   formalization and differ in finite first-order logics.
+   04: `contradictory_iff_inconsistent`.
+   05: `exists_contradictory_not_inconsistent`.
+6. Every finite theory is finitely axiomatizable; every finitely
+   axiomatizable theory in standard formalization is infinite.
+   02: `finAx_of_finite`. 04: `infinite_of_finAx`.
+7. The definitions of finite language, star-free language, regular
+   language, finite logic and finite theory correspond, through
+   automata. Finite languages are star-free and star-free languages
+   are regular; the table below has the rest.
+   01: `IsStarFree.of_finite`, `IsStarFree.isRegular`.
+8. Finite Curry–Howard correspondence: a sequent is a type, a cut-free
+   proof is a term, cut is substitution, and proof search decides
+   derivability. 07: `Pf`, `Pf.bind`, `nonempty_pf_iff`, `search_iff`.
 
-## Files
+## Correspondences
 
-Each entry names the objective items a file serves and the terms that
-establish them.
-
-- `README.md` states the objective.
-- [01-languages](01-languages.lagda.md) defines finite sets, decidable
-  sets and languages. Objective 1: `decListed`, `decLangFin`.
-- [02-consequence-systems](02-consequence-systems.lagda.md) defines
-  logics, theories, theorems, and inconsistent and contradictory sets.
-  Objective 2: `decInc`. Objective 5: `incContra`, `explode`. Objective 6:
-  `finAx`.
-- [03-finite-logics](03-finite-logics.lagda.md) defines the logics of
-  finitely many rule instances. Objective 7: the types `Pf` of proof
-  terms, substitution `bind`, evaluation `run`.
-- [04-first-order-languages](04-first-order-languages.lagda.md) defines
-  signatures, formulas and sentences. Objective 3: `infLang`.
-- [05-standard-formalization](05-standard-formalization.lagda.md) defines
-  classical first-order predicate logic with equality and its theories.
-  Objective 3: `kfT`, `noFinFOL`. Objective 5: `stdIff`. Objective 6:
-  `finAxInf`.
-- [06-finite-first-order-logics](06-finite-first-order-logics.lagda.md)
-  defines the finite first-order logics. Objective 3: `finSet`, `whole`,
-  `nonCl`, `thm0`, `plural`. Objective 5: `sepW`.
-- [07-reductions](07-reductions.lagda.md) defines reductions to finite
-  theories. Objective 4: `conj`, `inessFOL`.
-- [08-curry-howard](08-curry-howard.lagda.md) states the correspondence.
-  Objective 7: `dec`, `decFFOL`.
-- [09-unproved](09-unproved.md) states the one proposition that is not
-  proved, the adequacy of the calculus of file 05 for classical semantics,
-  and lists the sources.
+| Notion | Corresponds to | Declaration |
+|---|---|---|
+| finite language | star-less expression | 01 `finite_iff_noStar` |
+| finite theory | finite language, coded | 02 `finite_image_encode` |
+| logic | automaton | 03 `toDFA` |
+| theory generated by a word | state reached | 03 `eval_toDFA` |
+| finitely axiomatizable theory | reachable state | 03 `exists_eval_eq_iff` |
+| derivable sequent | accepted word | 03 `accepts_toDFA` |
+| sequents of a finite logic | star-free language | 03 `isStarFree_sequents` |
+| axiom sets of a finite theory | star-free | 03 `isStarFree_axiomatizations` |
+| derivable sequent | inhabited type of proofs | 07 `nonempty_pf_iff` |
+| finite theory of words | one sentence | 08 `exists_wordModels_eq` |
+| finite theories of words | star-free languages | 08, unproved |
 
 ## Checking
 
-```sh
-LC_ALL=C.UTF-8 agda 08-curry-howard.lagda.md
-```
+`MATHLIB` is a checkout of Mathlib at the commit above with its
+compiled files. The loop prints nothing when every file checks.
 
-The module of file 08 imports the other seven, so this command checks
-every proof. It needs Agda 2.6.3 and no library.
+```bash
+B=$(mktemp -d)
+for f in 0[1-8]-*.md; do
+  m=$(basename "$f" .md)
+  sed -n '/^```lean$/,/^```$/{/^```/!p}' "$f" > "$B/$m.lean"
+  (cd "$MATHLIB" && LEAN_PATH="$B" lake env lean --root="$B" \
+    -o "$B/$m.olean" "$B/$m.lean") || break
+done
+```
