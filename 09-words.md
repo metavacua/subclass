@@ -31,4 +31,5 @@ For every alphabet `α` and all `wordSig α`-sentences `φ`, `ψ`:
 - `exists_wordModels_eq`: for every finite set `T` of sentences, some
   sentence `φ` satisfies `wordModels φ = wordModelsOf T`.
 
-> Metalanguage remark. `StarFreeCorrespondence α` is stated without proof.
+> Metalanguage remark. `StarFreeCorrespondence α` is proved as
+> `starFreeCorrespondence` in note 11.
